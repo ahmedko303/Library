@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Database problem{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+  <h2>The database said no</h2>
+  <p>{{ message }}</p>
+  <p class="muted">Did you run <code>problem2_DDL.sql</code> and <code>problem2_DML.sql</code>, and set your MySQL password in <code>app.py</code>?</p>
+  <a class="btn" href="{{ url_for('index') }}">Back to the dashboard</a>
+</section>
+{% endblock %}

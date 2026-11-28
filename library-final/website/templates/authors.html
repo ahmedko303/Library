@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Authors{% endblock %}
+{% block content %}
+<section class="hero small-hero">
+  <h1>Authors</h1>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>{{ authors|length }} author{{ '' if authors|length == 1 else 's' }}</h2>
+    <a class="btn" href="{{ url_for('add_author') }}">Add author</a>
+  </div>
+  {% if authors %}
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Photo</th><th>ID</th><th>Name</th><th>Country</th><th>Books</th><th></th></tr>
+      </thead>
+      <tbody>
+      {% for a in authors %}
+        <tr>
+          <td>
+            {% set photo = image_url('author', a.author_id) %}
+            {% if photo %}<img class="photo" src="{{ photo }}" alt="Photo of {{ a.name }}">
+            {% else %}<span class="photo blank c{{ a.author_id % 4 }}">{{ a.name[0] }}</span>{% endif %}
+          </td>
+          <td>{{ a.author_id }}</td>
+          <td class="strong">{{ a.name }}</td>
+          <td>{{ a.country }}</td>
+          <td>{{ a.books }}</td>
+          <td class="actions">
+            <a class="btn small" href="{{ url_for('edit_author', author_id=a.author_id) }}">Edit</a>
+            <form method="post" action="{{ url_for('delete_author', author_id=a.author_id) }}"
+                  data-msg="Remove {{ a.name }}? All of their books (with loans and reviews) will be removed too."
+                  onsubmit="return confirm(this.dataset.msg)">
+              <button class="btn small danger">Remove</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="empty">No authors yet. Add the first one.</p>
+  {% endif %}
+</section>
+{% endblock %}

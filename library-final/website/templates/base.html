@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Bookshelf{% endblock %} · Bookshelf Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% set ep = request.endpoint %}
+  {% macro link(endpoint, label, also=[]) %}
+    <a href="{{ url_for(endpoint) }}" class="{{ 'active' if ep == endpoint or ep in also else '' }}">{{ label }}</a>
+  {% endmacro %}
+
+  <div class="shell">
+    <aside class="side">
+      <a class="logo" href="{{ url_for('index') }}">Bookshelf</a>
+      <nav>
+        <p class="group">Overview</p>
+        {{ link('index', 'Dashboard') }}
+
+        <p class="group">Manage</p>
+        {{ link('books', 'Books', ['add_book', 'edit_book']) }}
+        {{ link('authors', 'Authors', ['add_author', 'edit_author']) }}
+
+        <p class="group">Explore</p>
+        {{ link('search', 'Search books') }}
+        {{ link('catalogue', 'Catalogue') }}
+
+        <p class="group">Reports</p>
+        {{ link('reports', 'Reports') }}
+        {{ link('loans', 'Loans') }}
+        {{ link('borrowed', 'Most borrowed') }}
+        {{ link('authors_books', 'Authors and books') }}
+
+        <p class="group">Insights</p>
+        {{ link('above_average', 'Above the average') }}
+        {{ link('never_borrowed', 'Never borrowed') }}
+        {{ link('best_of_category', 'Best of the category') }}
+        {{ link('active_members', 'Active members') }}
+        {{ link('reviews', 'Reviews') }}
+        {{ link('countries', 'Countries and people') }}
+      </nav>
+    </aside>
+
+    <main>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <p class="note {{ category }}">{{ message }}</p>
+        {% endfor %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

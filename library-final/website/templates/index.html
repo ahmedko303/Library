@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "macros.html" import show %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Welcome back to the library.</h1>
+  <p class="lead">Manage books and authors, search the catalogue, and read the reports, all in one place.</p>
+</section>
+
+<section class="stats">
+  <a class="stat c0" href="{{ url_for('books') }}"><strong>{{ stats.books }}</strong><span>Books</span></a>
+  <a class="stat c1" href="{{ url_for('authors') }}"><strong>{{ stats.authors }}</strong><span>Authors</span></a>
+  <a class="stat c3" href="{{ url_for('active_members') }}"><strong>{{ stats.members }}</strong><span>Members</span></a>
+  <a class="stat c2" href="{{ url_for('loans') }}"><strong>{{ stats.open_loans }}</strong><span>Open loans</span></a>
+  <a class="stat c0" href="{{ url_for('above_average') }}"><strong>${{ '%.2f'|format(stats.average_price) }}</strong><span>Average price</span></a>
+</section>
+
+<section class="two">
+  <div class="panel">
+    <h2>Most borrowed</h2>
+    {{ show(top) }}
+    <p><a class="btn small ghost" href="{{ url_for('borrowed') }}">See more</a></p>
+  </div>
+  <div class="panel">
+    <h2>Still borrowed</h2>
+    {{ show(open_loans) }}
+    <p><a class="btn small ghost" href="{{ url_for('loans') }}">See all loans</a></p>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Quick actions</h2>
+  <p class="row">
+    <a class="btn" href="{{ url_for('add_book') }}">Add a book</a>
+    <a class="btn" href="{{ url_for('add_author') }}">Add an author</a>
+    <a class="btn ghost" href="{{ url_for('search') }}">Search books</a>
+    <a class="btn ghost" href="{{ url_for('reviews') }}">See the reviews</a>
+  </p>
+</section>
+{% endblock %}
